@@ -1,0 +1,5 @@
+relation,display_relation,x_index,x_id,x_type,x_name,x_source,y_index,y_id,y_type,y_name,y_source
+disease_phenotype_positive,phenotype present,1,9001,disease,Example disease,MONDO_grouped,2,0012378,effect/phenotype,Fatigue,HPO
+phenotype_present_disease,phenotype present,2,0012378,effect/phenotype,Fatigue,HPO,1,9001,disease,Example disease,MONDO_grouped
+disease_protein,disease_protein,1,9001,disease,Example disease,MONDO_grouped,3,7173,gene/protein,TPO,NCBI
+drug_drug,synergistic interaction,4,DB001,drug,Drug A,DrugBank,5,DB002,drug,Drug B,DrugBank
