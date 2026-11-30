@@ -32,3 +32,21 @@ def test_edge_budget_is_respected(graph):
 
 def test_no_entities_gives_empty_result(graph):
     assert GraphRetriever(graph).retrieve("what is the weather today").empty
+
+
+def test_hiv_links_disease_to_tests_and_samples(graph):
+    result = GraphRetriever(graph).retrieve("Which blood samples are used to test for HIV?")
+    assert [le.node.id for le in result.linked] == ["dis:hiv"]
+    keys = {e.key for e in result.edges}
+    assert ("dis:hiv", "HAS_BIOMARKER", "bm:hiv_viral_load") in keys
+    assert ("bm:hiv_viral_load", "MEASURED_IN", "sample:plasma_edta") in keys
+    assert ("bm:cd4_count", "MEASURED_IN", "sample:whole_blood_edta") in keys
+    assert ("bm:hiv_ag_ab", "MEASURED_IN", "sample:serum") in keys
+
+
+def test_hiv_symptom_to_sample_path(graph):
+    result = GraphRetriever(graph).retrieve("How are night sweats related to EDTA plasma?")
+    names = [
+        [graph.nodes[n].name for e in p for n in (e.head, e.tail)] for p in result.paths
+    ]
+    assert any("HIV infection" in p and "HIV-1 RNA viral load" in p for p in names)

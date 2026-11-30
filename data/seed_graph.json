@@ -372,6 +372,94 @@
       "aliases": [
         "ra"
       ]
+    },
+    {
+      "id": "sample:plasma_edta",
+      "type": "BloodSample",
+      "name": "Plasma (EDTA)",
+      "aliases": [
+        "edta plasma"
+      ],
+      "props": {
+        "description": "EDTA-anticoagulated plasma; used for HIV-1 RNA viral load and molecular tests."
+      }
+    },
+    {
+      "id": "bm:hiv_ag_ab",
+      "type": "Biomarker",
+      "name": "HIV-1/2 antigen/antibody test",
+      "aliases": [
+        "hiv ag ab",
+        "hiv antigen antibody test",
+        "4th generation hiv test",
+        "hiv screening test"
+      ]
+    },
+    {
+      "id": "bm:hiv_viral_load",
+      "type": "Biomarker",
+      "name": "HIV-1 RNA viral load",
+      "aliases": [
+        "viral load",
+        "hiv rna",
+        "hiv viral load"
+      ]
+    },
+    {
+      "id": "bm:cd4_count",
+      "type": "Biomarker",
+      "name": "CD4 T-cell count",
+      "aliases": [
+        "cd4",
+        "cd4 count",
+        "cd4 cell count"
+      ]
+    },
+    {
+      "id": "sym:lymphadenopathy",
+      "type": "Symptom",
+      "name": "Lymphadenopathy",
+      "aliases": [
+        "swollen lymph nodes",
+        "swollen glands"
+      ]
+    },
+    {
+      "id": "sym:night_sweats",
+      "type": "Symptom",
+      "name": "Night sweats"
+    },
+    {
+      "id": "sym:weight_loss",
+      "type": "Symptom",
+      "name": "Weight loss"
+    },
+    {
+      "id": "sym:sore_throat",
+      "type": "Symptom",
+      "name": "Sore throat",
+      "aliases": [
+        "pharyngitis"
+      ]
+    },
+    {
+      "id": "sym:rash",
+      "type": "Symptom",
+      "name": "Rash",
+      "aliases": [
+        "skin rash"
+      ]
+    },
+    {
+      "id": "dis:hiv",
+      "type": "Disease",
+      "name": "HIV infection",
+      "aliases": [
+        "hiv",
+        "human immunodeficiency virus infection",
+        "hiv 1 infection",
+        "hiv aids"
+      ]
     }
   ],
   "edges": [
@@ -728,6 +816,85 @@
       "props": {
         "direction": "increased"
       }
+    },
+    {
+      "head": "dis:hiv",
+      "relation": "HAS_SYMPTOM",
+      "tail": "sym:fever"
+    },
+    {
+      "head": "dis:hiv",
+      "relation": "HAS_SYMPTOM",
+      "tail": "sym:fatigue"
+    },
+    {
+      "head": "dis:hiv",
+      "relation": "HAS_SYMPTOM",
+      "tail": "sym:lymphadenopathy"
+    },
+    {
+      "head": "dis:hiv",
+      "relation": "HAS_SYMPTOM",
+      "tail": "sym:night_sweats"
+    },
+    {
+      "head": "dis:hiv",
+      "relation": "HAS_SYMPTOM",
+      "tail": "sym:weight_loss"
+    },
+    {
+      "head": "dis:hiv",
+      "relation": "HAS_SYMPTOM",
+      "tail": "sym:sore_throat"
+    },
+    {
+      "head": "dis:hiv",
+      "relation": "HAS_SYMPTOM",
+      "tail": "sym:rash"
+    },
+    {
+      "head": "dis:hiv",
+      "relation": "HAS_BIOMARKER",
+      "tail": "bm:hiv_ag_ab",
+      "props": {
+        "direction": "positive"
+      }
+    },
+    {
+      "head": "dis:hiv",
+      "relation": "HAS_BIOMARKER",
+      "tail": "bm:hiv_viral_load",
+      "props": {
+        "direction": "increased"
+      }
+    },
+    {
+      "head": "dis:hiv",
+      "relation": "HAS_BIOMARKER",
+      "tail": "bm:cd4_count",
+      "props": {
+        "direction": "decreased"
+      }
+    },
+    {
+      "head": "bm:hiv_ag_ab",
+      "relation": "MEASURED_IN",
+      "tail": "sample:serum"
+    },
+    {
+      "head": "bm:hiv_ag_ab",
+      "relation": "MEASURED_IN",
+      "tail": "sample:plasma_edta"
+    },
+    {
+      "head": "bm:hiv_viral_load",
+      "relation": "MEASURED_IN",
+      "tail": "sample:plasma_edta"
+    },
+    {
+      "head": "bm:cd4_count",
+      "relation": "MEASURED_IN",
+      "tail": "sample:whole_blood_edta"
     }
   ]
 }
