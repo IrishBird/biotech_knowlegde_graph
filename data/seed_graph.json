@@ -1,0 +1,733 @@
+{
+  "source": "seed",
+  "description": "Small hand-curated, illustrative graph for development and tests. NOT clinical guidance; replace/extend with open-source knowledge graphs (see README).",
+  "nodes": [
+    {
+      "id": "sample:whole_blood_edta",
+      "type": "BloodSample",
+      "name": "Whole blood (EDTA)",
+      "aliases": [
+        "edta whole blood",
+        "whole blood",
+        "lavender top"
+      ],
+      "props": {
+        "description": "Anticoagulated whole blood; used for CBC and HbA1c."
+      }
+    },
+    {
+      "id": "sample:serum",
+      "type": "BloodSample",
+      "name": "Serum",
+      "aliases": [
+        "blood serum",
+        "red top",
+        "sst"
+      ],
+      "props": {
+        "description": "Clotted blood, cells and clotting factors removed."
+      }
+    },
+    {
+      "id": "sample:plasma_heparin",
+      "type": "BloodSample",
+      "name": "Plasma (lithium heparin)",
+      "aliases": [
+        "heparin plasma",
+        "green top"
+      ],
+      "props": {
+        "description": "Heparin-anticoagulated plasma; common for chemistry and troponin."
+      }
+    },
+    {
+      "id": "sample:plasma_fluoride",
+      "type": "BloodSample",
+      "name": "Plasma (sodium fluoride)",
+      "aliases": [
+        "fluoride plasma",
+        "grey top",
+        "gray top"
+      ],
+      "props": {
+        "description": "Glycolysis inhibitor; preferred for glucose and lactate."
+      }
+    },
+    {
+      "id": "sample:blood_culture",
+      "type": "BloodSample",
+      "name": "Blood culture bottle",
+      "aliases": [
+        "blood culture"
+      ],
+      "props": {
+        "description": "Whole blood inoculated into aerobic/anaerobic culture bottles."
+      }
+    },
+    {
+      "id": "bm:hba1c",
+      "type": "Biomarker",
+      "name": "HbA1c",
+      "aliases": [
+        "hemoglobin a1c",
+        "glycated hemoglobin",
+        "a1c"
+      ]
+    },
+    {
+      "id": "bm:fasting_glucose",
+      "type": "Biomarker",
+      "name": "Fasting plasma glucose",
+      "aliases": [
+        "fasting glucose",
+        "blood glucose",
+        "glucose"
+      ]
+    },
+    {
+      "id": "bm:hemoglobin",
+      "type": "Biomarker",
+      "name": "Hemoglobin",
+      "aliases": [
+        "hgb",
+        "hb",
+        "haemoglobin"
+      ]
+    },
+    {
+      "id": "bm:mcv",
+      "type": "Biomarker",
+      "name": "Mean corpuscular volume",
+      "aliases": [
+        "mcv"
+      ]
+    },
+    {
+      "id": "bm:ferritin",
+      "type": "Biomarker",
+      "name": "Ferritin",
+      "aliases": [
+        "serum ferritin"
+      ]
+    },
+    {
+      "id": "bm:lactate",
+      "type": "Biomarker",
+      "name": "Lactate",
+      "aliases": [
+        "lactic acid",
+        "blood lactate"
+      ]
+    },
+    {
+      "id": "bm:procalcitonin",
+      "type": "Biomarker",
+      "name": "Procalcitonin",
+      "aliases": [
+        "pct"
+      ]
+    },
+    {
+      "id": "bm:crp",
+      "type": "Biomarker",
+      "name": "C-reactive protein",
+      "aliases": [
+        "crp"
+      ]
+    },
+    {
+      "id": "bm:blood_culture_growth",
+      "type": "Biomarker",
+      "name": "Blood culture growth",
+      "aliases": [
+        "bacteremia test",
+        "positive blood culture"
+      ]
+    },
+    {
+      "id": "bm:troponin",
+      "type": "Biomarker",
+      "name": "Cardiac troponin",
+      "aliases": [
+        "troponin",
+        "hs-troponin",
+        "troponin i",
+        "troponin t"
+      ]
+    },
+    {
+      "id": "bm:creatinine",
+      "type": "Biomarker",
+      "name": "Creatinine",
+      "aliases": [
+        "serum creatinine"
+      ]
+    },
+    {
+      "id": "bm:egfr",
+      "type": "Biomarker",
+      "name": "eGFR",
+      "aliases": [
+        "estimated glomerular filtration rate"
+      ]
+    },
+    {
+      "id": "bm:tsh",
+      "type": "Biomarker",
+      "name": "TSH",
+      "aliases": [
+        "thyroid stimulating hormone",
+        "thyrotropin"
+      ]
+    },
+    {
+      "id": "bm:free_t4",
+      "type": "Biomarker",
+      "name": "Free T4",
+      "aliases": [
+        "ft4",
+        "free thyroxine"
+      ]
+    },
+    {
+      "id": "bm:rf",
+      "type": "Biomarker",
+      "name": "Rheumatoid factor",
+      "aliases": [
+        "rf"
+      ]
+    },
+    {
+      "id": "bm:anti_ccp",
+      "type": "Biomarker",
+      "name": "Anti-CCP antibody",
+      "aliases": [
+        "anti-ccp",
+        "acpa",
+        "anti citrullinated protein antibody"
+      ]
+    },
+    {
+      "id": "sym:polyuria",
+      "type": "Symptom",
+      "name": "Polyuria",
+      "aliases": [
+        "frequent urination"
+      ]
+    },
+    {
+      "id": "sym:polydipsia",
+      "type": "Symptom",
+      "name": "Polydipsia",
+      "aliases": [
+        "excessive thirst"
+      ]
+    },
+    {
+      "id": "sym:blurred_vision",
+      "type": "Symptom",
+      "name": "Blurred vision"
+    },
+    {
+      "id": "sym:fatigue",
+      "type": "Symptom",
+      "name": "Fatigue",
+      "aliases": [
+        "tiredness",
+        "lethargy"
+      ]
+    },
+    {
+      "id": "sym:pallor",
+      "type": "Symptom",
+      "name": "Pallor",
+      "aliases": [
+        "pale skin"
+      ]
+    },
+    {
+      "id": "sym:dyspnea",
+      "type": "Symptom",
+      "name": "Dyspnea",
+      "aliases": [
+        "shortness of breath",
+        "breathlessness"
+      ]
+    },
+    {
+      "id": "sym:fever",
+      "type": "Symptom",
+      "name": "Fever",
+      "aliases": [
+        "pyrexia",
+        "high temperature"
+      ]
+    },
+    {
+      "id": "sym:confusion",
+      "type": "Symptom",
+      "name": "Confusion",
+      "aliases": [
+        "altered mental status"
+      ]
+    },
+    {
+      "id": "sym:chest_pain",
+      "type": "Symptom",
+      "name": "Chest pain"
+    },
+    {
+      "id": "sym:edema",
+      "type": "Symptom",
+      "name": "Edema",
+      "aliases": [
+        "swelling",
+        "oedema"
+      ]
+    },
+    {
+      "id": "sym:weight_gain",
+      "type": "Symptom",
+      "name": "Weight gain"
+    },
+    {
+      "id": "sym:cold_intolerance",
+      "type": "Symptom",
+      "name": "Cold intolerance"
+    },
+    {
+      "id": "sym:joint_pain",
+      "type": "Symptom",
+      "name": "Joint pain",
+      "aliases": [
+        "arthralgia"
+      ]
+    },
+    {
+      "id": "sym:morning_stiffness",
+      "type": "Symptom",
+      "name": "Morning stiffness"
+    },
+    {
+      "id": "dis:t2d",
+      "type": "Disease",
+      "name": "Type 2 diabetes mellitus",
+      "aliases": [
+        "type 2 diabetes",
+        "t2d",
+        "t2dm",
+        "diabetes"
+      ]
+    },
+    {
+      "id": "dis:ida",
+      "type": "Disease",
+      "name": "Iron deficiency anemia",
+      "aliases": [
+        "iron deficiency anaemia",
+        "ida"
+      ]
+    },
+    {
+      "id": "dis:sepsis",
+      "type": "Disease",
+      "name": "Sepsis",
+      "aliases": [
+        "septicemia",
+        "septicaemia"
+      ]
+    },
+    {
+      "id": "dis:mi",
+      "type": "Disease",
+      "name": "Acute myocardial infarction",
+      "aliases": [
+        "myocardial infarction",
+        "heart attack",
+        "ami",
+        "mi"
+      ]
+    },
+    {
+      "id": "dis:ckd",
+      "type": "Disease",
+      "name": "Chronic kidney disease",
+      "aliases": [
+        "ckd",
+        "chronic renal failure"
+      ]
+    },
+    {
+      "id": "dis:hypothyroidism",
+      "type": "Disease",
+      "name": "Hypothyroidism",
+      "aliases": [
+        "underactive thyroid"
+      ]
+    },
+    {
+      "id": "dis:ra",
+      "type": "Disease",
+      "name": "Rheumatoid arthritis",
+      "aliases": [
+        "ra"
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "head": "bm:hba1c",
+      "relation": "MEASURED_IN",
+      "tail": "sample:whole_blood_edta"
+    },
+    {
+      "head": "bm:fasting_glucose",
+      "relation": "MEASURED_IN",
+      "tail": "sample:plasma_fluoride"
+    },
+    {
+      "head": "bm:fasting_glucose",
+      "relation": "MEASURED_IN",
+      "tail": "sample:serum"
+    },
+    {
+      "head": "bm:hemoglobin",
+      "relation": "MEASURED_IN",
+      "tail": "sample:whole_blood_edta"
+    },
+    {
+      "head": "bm:mcv",
+      "relation": "MEASURED_IN",
+      "tail": "sample:whole_blood_edta"
+    },
+    {
+      "head": "bm:ferritin",
+      "relation": "MEASURED_IN",
+      "tail": "sample:serum"
+    },
+    {
+      "head": "bm:lactate",
+      "relation": "MEASURED_IN",
+      "tail": "sample:plasma_fluoride"
+    },
+    {
+      "head": "bm:procalcitonin",
+      "relation": "MEASURED_IN",
+      "tail": "sample:serum"
+    },
+    {
+      "head": "bm:procalcitonin",
+      "relation": "MEASURED_IN",
+      "tail": "sample:plasma_heparin"
+    },
+    {
+      "head": "bm:crp",
+      "relation": "MEASURED_IN",
+      "tail": "sample:serum"
+    },
+    {
+      "head": "bm:crp",
+      "relation": "MEASURED_IN",
+      "tail": "sample:plasma_heparin"
+    },
+    {
+      "head": "bm:blood_culture_growth",
+      "relation": "MEASURED_IN",
+      "tail": "sample:blood_culture"
+    },
+    {
+      "head": "bm:troponin",
+      "relation": "MEASURED_IN",
+      "tail": "sample:plasma_heparin"
+    },
+    {
+      "head": "bm:troponin",
+      "relation": "MEASURED_IN",
+      "tail": "sample:serum"
+    },
+    {
+      "head": "bm:creatinine",
+      "relation": "MEASURED_IN",
+      "tail": "sample:serum"
+    },
+    {
+      "head": "bm:creatinine",
+      "relation": "MEASURED_IN",
+      "tail": "sample:plasma_heparin"
+    },
+    {
+      "head": "bm:egfr",
+      "relation": "MEASURED_IN",
+      "tail": "sample:serum"
+    },
+    {
+      "head": "bm:egfr",
+      "relation": "MEASURED_IN",
+      "tail": "sample:plasma_heparin"
+    },
+    {
+      "head": "bm:tsh",
+      "relation": "MEASURED_IN",
+      "tail": "sample:serum"
+    },
+    {
+      "head": "bm:free_t4",
+      "relation": "MEASURED_IN",
+      "tail": "sample:serum"
+    },
+    {
+      "head": "bm:rf",
+      "relation": "MEASURED_IN",
+      "tail": "sample:serum"
+    },
+    {
+      "head": "bm:anti_ccp",
+      "relation": "MEASURED_IN",
+      "tail": "sample:serum"
+    },
+    {
+      "head": "dis:t2d",
+      "relation": "HAS_SYMPTOM",
+      "tail": "sym:polyuria"
+    },
+    {
+      "head": "dis:t2d",
+      "relation": "HAS_SYMPTOM",
+      "tail": "sym:polydipsia"
+    },
+    {
+      "head": "dis:t2d",
+      "relation": "HAS_SYMPTOM",
+      "tail": "sym:blurred_vision"
+    },
+    {
+      "head": "dis:t2d",
+      "relation": "HAS_SYMPTOM",
+      "tail": "sym:fatigue"
+    },
+    {
+      "head": "dis:t2d",
+      "relation": "HAS_BIOMARKER",
+      "tail": "bm:hba1c",
+      "props": {
+        "direction": "increased"
+      }
+    },
+    {
+      "head": "dis:t2d",
+      "relation": "HAS_BIOMARKER",
+      "tail": "bm:fasting_glucose",
+      "props": {
+        "direction": "increased"
+      }
+    },
+    {
+      "head": "dis:ida",
+      "relation": "HAS_SYMPTOM",
+      "tail": "sym:fatigue"
+    },
+    {
+      "head": "dis:ida",
+      "relation": "HAS_SYMPTOM",
+      "tail": "sym:pallor"
+    },
+    {
+      "head": "dis:ida",
+      "relation": "HAS_SYMPTOM",
+      "tail": "sym:dyspnea"
+    },
+    {
+      "head": "dis:ida",
+      "relation": "HAS_BIOMARKER",
+      "tail": "bm:hemoglobin",
+      "props": {
+        "direction": "decreased"
+      }
+    },
+    {
+      "head": "dis:ida",
+      "relation": "HAS_BIOMARKER",
+      "tail": "bm:ferritin",
+      "props": {
+        "direction": "decreased"
+      }
+    },
+    {
+      "head": "dis:ida",
+      "relation": "HAS_BIOMARKER",
+      "tail": "bm:mcv",
+      "props": {
+        "direction": "decreased"
+      }
+    },
+    {
+      "head": "dis:sepsis",
+      "relation": "HAS_SYMPTOM",
+      "tail": "sym:fever"
+    },
+    {
+      "head": "dis:sepsis",
+      "relation": "HAS_SYMPTOM",
+      "tail": "sym:confusion"
+    },
+    {
+      "head": "dis:sepsis",
+      "relation": "HAS_SYMPTOM",
+      "tail": "sym:dyspnea"
+    },
+    {
+      "head": "dis:sepsis",
+      "relation": "HAS_BIOMARKER",
+      "tail": "bm:lactate",
+      "props": {
+        "direction": "increased"
+      }
+    },
+    {
+      "head": "dis:sepsis",
+      "relation": "HAS_BIOMARKER",
+      "tail": "bm:procalcitonin",
+      "props": {
+        "direction": "increased"
+      }
+    },
+    {
+      "head": "dis:sepsis",
+      "relation": "HAS_BIOMARKER",
+      "tail": "bm:crp",
+      "props": {
+        "direction": "increased"
+      }
+    },
+    {
+      "head": "dis:sepsis",
+      "relation": "HAS_BIOMARKER",
+      "tail": "bm:blood_culture_growth",
+      "props": {
+        "direction": "positive"
+      }
+    },
+    {
+      "head": "dis:mi",
+      "relation": "HAS_SYMPTOM",
+      "tail": "sym:chest_pain"
+    },
+    {
+      "head": "dis:mi",
+      "relation": "HAS_SYMPTOM",
+      "tail": "sym:dyspnea"
+    },
+    {
+      "head": "dis:mi",
+      "relation": "HAS_BIOMARKER",
+      "tail": "bm:troponin",
+      "props": {
+        "direction": "increased"
+      }
+    },
+    {
+      "head": "dis:ckd",
+      "relation": "HAS_SYMPTOM",
+      "tail": "sym:fatigue"
+    },
+    {
+      "head": "dis:ckd",
+      "relation": "HAS_SYMPTOM",
+      "tail": "sym:edema"
+    },
+    {
+      "head": "dis:ckd",
+      "relation": "HAS_BIOMARKER",
+      "tail": "bm:creatinine",
+      "props": {
+        "direction": "increased"
+      }
+    },
+    {
+      "head": "dis:ckd",
+      "relation": "HAS_BIOMARKER",
+      "tail": "bm:egfr",
+      "props": {
+        "direction": "decreased"
+      }
+    },
+    {
+      "head": "dis:ckd",
+      "relation": "HAS_BIOMARKER",
+      "tail": "bm:hemoglobin",
+      "props": {
+        "direction": "decreased"
+      }
+    },
+    {
+      "head": "dis:hypothyroidism",
+      "relation": "HAS_SYMPTOM",
+      "tail": "sym:fatigue"
+    },
+    {
+      "head": "dis:hypothyroidism",
+      "relation": "HAS_SYMPTOM",
+      "tail": "sym:weight_gain"
+    },
+    {
+      "head": "dis:hypothyroidism",
+      "relation": "HAS_SYMPTOM",
+      "tail": "sym:cold_intolerance"
+    },
+    {
+      "head": "dis:hypothyroidism",
+      "relation": "HAS_BIOMARKER",
+      "tail": "bm:tsh",
+      "props": {
+        "direction": "increased"
+      }
+    },
+    {
+      "head": "dis:hypothyroidism",
+      "relation": "HAS_BIOMARKER",
+      "tail": "bm:free_t4",
+      "props": {
+        "direction": "decreased"
+      }
+    },
+    {
+      "head": "dis:ra",
+      "relation": "HAS_SYMPTOM",
+      "tail": "sym:joint_pain"
+    },
+    {
+      "head": "dis:ra",
+      "relation": "HAS_SYMPTOM",
+      "tail": "sym:morning_stiffness"
+    },
+    {
+      "head": "dis:ra",
+      "relation": "HAS_SYMPTOM",
+      "tail": "sym:fatigue"
+    },
+    {
+      "head": "dis:ra",
+      "relation": "HAS_BIOMARKER",
+      "tail": "bm:rf",
+      "props": {
+        "direction": "positive"
+      }
+    },
+    {
+      "head": "dis:ra",
+      "relation": "HAS_BIOMARKER",
+      "tail": "bm:anti_ccp",
+      "props": {
+        "direction": "positive"
+      }
+    },
+    {
+      "head": "dis:ra",
+      "relation": "HAS_BIOMARKER",
+      "tail": "bm:crp",
+      "props": {
+        "direction": "increased"
+      }
+    }
+  ]
+}

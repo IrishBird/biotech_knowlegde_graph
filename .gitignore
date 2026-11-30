@@ -1,0 +1,14 @@
+# Secrets - never commit the filled-in .env
+.env
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Large downloaded knowledge-graph dumps (PrimeKG, HPO, ...)
+data/raw/
+
+# Neo4j container data
+neo4j/
