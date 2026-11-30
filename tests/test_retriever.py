@@ -11,6 +11,13 @@ def test_fuzzy_linking_handles_typos(graph):
     assert any(le.node.id == "dis:hypothyroidism" and not le.exact for le in linked)
 
 
+def test_exact_match_wins_over_fuzzy_superstring(graph):
+    linked = GraphRetriever(graph).link_entities("How is polyuria related to whole blood?")
+    by_id = {le.node.id: le for le in linked}
+    assert by_id["sample:whole_blood_edta"].mention == "whole blood"
+    assert all(le.exact for le in linked)
+
+
 def test_retrieval_contains_disease_symptom_sample_chain(graph):
     result = GraphRetriever(graph).retrieve("How is polyuria related to whole blood?")
     context = result.to_context()

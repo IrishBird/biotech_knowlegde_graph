@@ -19,35 +19,132 @@ triples, citing each one** (`[E3]`, `[E7]`, ...).
 
 ## 1. How it works
 
+The diagrams below use Mermaid. They render on GitHub and in VS Code's Markdown preview with a Mermaid extension.
+
+### 1.1 Overall workflow
+
+Configuration, building the graph, and answering a question.
+
+```mermaid
+flowchart TD
+    %% ---------- configuration ----------
+    ENV[".env<br/>ANTHROPIC_API_KEY · ANTHROPIC_MODEL · ANTHROPIC_EFFORT<br/>GRAPH_BACKEND · GRAPH_SOURCES · NEO4J_*"]
+    ENV --> CFG["config.py<br/>Settings.from_env()"]
+
+    %% ---------- graph construction ----------
+    subgraph BUILD["① Build the knowledge graph"]
+        SEED["data/seed_graph.json<br/>(curated, illustrative)"] --> L1["loaders/seed.py"]
+        PKG["data/raw/kg.csv<br/>(PrimeKG, downloaded)"] --> L2["loaders/primekg.py"]
+        L1 --> MEM[("In-memory graph<br/>graph_store.KnowledgeGraph")]
+        L2 --> MEM
+        MEM -- "python -m graphrag --import-neo4j" --> NEO[("Neo4j<br/>neo4j_store.Neo4jGraph<br/>(docker compose)")]
+    end
+
+    CFG --> BACKEND{"GRAPH_BACKEND?"}
+    BACKEND -- memory --> MEM
+    BACKEND -- neo4j --> NEO
+
+    %% ---------- question answering ----------
+    subgraph ASK["② Answer a question  (pipeline.GraphRAG.ask)"]
+        Q["User question<br/>python -m graphrag &quot;...&quot;"] --> RET["retriever.GraphRetriever.retrieve()<br/>link entities → paths → k-hop subgraph"]
+        RET --> EMPTY{"Any entity<br/>matched?"}
+        EMPTY -- no --> NOANS["Return: no match<br/>(no API call, no cost)"]
+        EMPTY -- yes --> CTX["RetrievalResult.to_context()<br/>numbered triples [E1]…[En] + paths"]
+        CTX --> RO{"--retrieve-only?"}
+        RO -- yes --> PRINTCTX["Print graph context"]
+        RO -- no --> PROMPT["prompts.py<br/>SYSTEM_PROMPT + &lt;graph_context&gt; + &lt;question&gt;"]
+        PROMPT --> LLM["llm.ClaudeClient.answer()<br/>model + effort from .env"]
+        LLM --> FB{"Model supports<br/>fallbacks?"}
+        FB -- yes --> BETA["client.beta.messages.create<br/>fallbacks='default'"]
+        FB -- no --> STD["client.messages.create"]
+        BETA --> RESP["Claude response"]
+        STD --> RESP
+        RESP --> STOP{"stop_reason"}
+        STOP -- end_turn --> ANS["Answer with citations [E#]"]
+        STOP -- max_tokens --> TRUNC["Answer + truncation warning"]
+        STOP -- refusal --> REF["Report refusal category"]
+    end
+
+    MEM -. queried by .-> RET
+    NEO -. queried by .-> RET
 ```
-question
-   │
-   ▼
-┌─────────────────────┐   n-gram + alias matching (fuzzy for typos)
-│ 1. Entity linking   │   "type 2 diabetis" → Disease: Type 2 diabetes mellitus
-└─────────┬───────────┘
-          ▼
-┌─────────────────────┐   all shortest paths between linked entities
-│ 2. Path finding     │   Fatigue ←HAS_SYMPTOM─ Hypothyroidism ─HAS_BIOMARKER→ TSH ─MEASURED_IN→ Serum
-└─────────┬───────────┘
-          ▼
-┌─────────────────────┐   k-hop BFS around the entities, capped at RETRIEVAL_MAX_EDGES
-│ 3. Subgraph expand  │
-└─────────┬───────────┘
-          ▼
-┌─────────────────────┐   numbered triples [E1]..[En] + paths
-│ 4. Serialize        │
-└─────────┬───────────┘
-          ▼
-┌─────────────────────┐   Claude (model from .env) answers with inline citations
-│ 5. Generate answer  │
-└─────────────────────┘
+
+### 1.2 Retrieval in detail (`graphrag/retriever.py`)
+
+```mermaid
+flowchart LR
+    Q["Question<br/>&quot;How is polyuria related<br/>to whole blood?&quot;"] --> N["normalize()<br/>lowercase, strip punctuation<br/>→ tokens"]
+
+    subgraph LINK["Step 1 · Entity linking"]
+        direction TB
+        N --> P1["Pass 1: exact match<br/>n-grams 6→1 tokens<br/>against name/alias index"]
+        P1 --> P2["Pass 2: fuzzy match (typos)<br/>only leftover tokens, n-grams ≤3<br/>difflib, cutoff 0.88"]
+    end
+
+    P2 --> LE["Linked entities<br/>Polyuria (Symptom)<br/>Whole blood EDTA (BloodSample)"]
+
+    subgraph PATHS["Step 2 · Path finding"]
+        direction TB
+        LE --> SP["All shortest paths between<br/>each pair of linked entities<br/>(max hops + 1, ≤10 per pair)"]
+    end
+
+    subgraph EXPAND["Step 3 · Neighbourhood expansion"]
+        direction TB
+        LE --> BFS["Breadth-first, RETRIEVAL_HOPS deep<br/>stop at RETRIEVAL_MAX_EDGES"]
+    end
+
+    SP --> MERGE["Union of edges<br/>(path edges always kept)"]
+    BFS --> MERGE
+    MERGE --> SER["Step 4 · Serialize<br/>[E1] HbA1c –MEASURED_IN→ Whole blood (EDTA)<br/>[E2] T2D –HAS_BIOMARKER {increased}→ HbA1c<br/>[E3] T2D –HAS_SYMPTOM→ Polyuria<br/>Path: E1 → E2 → E3"]
+```
+
+### 1.3 Sequence of one question
+
+```mermaid
+sequenceDiagram
+    actor U as User
+    participant CLI as __main__.py
+    participant P as GraphRAG (pipeline.py)
+    participant R as GraphRetriever
+    participant G as Graph store<br/>(memory or Neo4j)
+    participant C as ClaudeClient (llm.py)
+    participant API as Claude API
+
+    U->>CLI: python -m graphrag "question"
+    CLI->>P: GraphRAG(Settings.from_env())
+    P->>G: load_graph(settings)
+    CLI->>P: ask(question)
+    P->>R: retrieve(question)
+    R->>G: lookup(n-gram) for exact, then fuzzy
+    G-->>R: matched node ids
+    R->>G: shortest_paths(a, b) for each pair
+    R->>G: incident_edges(node) for BFS hops
+    G-->>R: edges
+    R-->>P: RetrievalResult (linked, edges, paths)
+    alt nothing matched
+        P-->>CLI: "No entity matched" (no API call)
+    else entities found
+        P->>C: answer(SYSTEM_PROMPT, context + question)
+        C->>API: messages.create (model, effort, fallbacks)
+        API-->>C: response (text, stop_reason)
+        C-->>P: LLMAnswer
+        P-->>CLI: GraphRAGResult
+    end
+    CLI-->>U: answer with [E#] citations
 ```
 
 If no entity in the question matches the graph, the pipeline stops and makes no model
 call, so you aren't billed for an ungrounded answer.
 
 ### Graph schema
+
+```mermaid
+flowchart LR
+    D((Disease)) -- "HAS_SYMPTOM" --> S((Symptom))
+    D -- "HAS_BIOMARKER<br/>{direction}" --> B((Biomarker<br/>blood test))
+    B -- "MEASURED_IN" --> BS((BloodSample<br/>specimen))
+    D -- "ASSOCIATED_GENE" --> G((Gene))
+```
 
 | Relation          | Head → Tail                | Properties                                  |
 |-------------------|----------------------------|---------------------------------------------|

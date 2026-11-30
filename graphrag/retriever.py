@@ -95,25 +95,32 @@ class GraphRetriever:
         allow_fuzzy = self.graph.alias_count() <= FUZZY_MAX_ALIASES
         alias_keys = list(self.graph.alias_keys()) if allow_fuzzy else []
 
-        # Longest n-grams first so "type 2 diabetes" beats "diabetes".
-        for size in range(min(MAX_NGRAM, len(tokens)), 0, -1):
-            for start in range(len(tokens) - size + 1):
-                if any(taken[start : start + size]):
-                    continue
-                phrase = " ".join(tokens[start : start + size])
-                ids = self.graph.lookup(phrase)
-                exact = bool(ids)
-                if not ids and allow_fuzzy and size <= 3 and len(phrase) >= 5:
-                    close = difflib.get_close_matches(phrase, alias_keys, n=1, cutoff=FUZZY_CUTOFF)
-                    ids = self.graph.lookup(close[0]) if close else set()
-                if not ids:
-                    continue
-                for i in range(start, start + size):
-                    taken[i] = True
-                for node_id in sorted(ids):
-                    linked.setdefault(
-                        node_id, LinkedEntity(phrase, self.graph.nodes[node_id], exact)
-                    )
+        def match(phrase: str, fuzzy: bool) -> set[str]:
+            if not fuzzy:
+                return self.graph.lookup(phrase)
+            if not allow_fuzzy or len(phrase) < 5:
+                return set()
+            close = difflib.get_close_matches(phrase, alias_keys, n=1, cutoff=FUZZY_CUTOFF)
+            return self.graph.lookup(close[0]) if close else set()
+
+        # Pass 1: exact matches everywhere; pass 2: fuzzy (typos) on leftover tokens only,
+        # so "to whole blood" can't fuzzy-match before the exact "whole blood" is found.
+        # Within a pass, longest n-grams first so "type 2 diabetes" beats "diabetes".
+        for fuzzy, max_size in ((False, MAX_NGRAM), (True, 3)):
+            for size in range(min(max_size, len(tokens)), 0, -1):
+                for start in range(len(tokens) - size + 1):
+                    if any(taken[start : start + size]):
+                        continue
+                    phrase = " ".join(tokens[start : start + size])
+                    ids = match(phrase, fuzzy)
+                    if not ids:
+                        continue
+                    for i in range(start, start + size):
+                        taken[i] = True
+                    for node_id in sorted(ids):
+                        linked.setdefault(
+                            node_id, LinkedEntity(phrase, self.graph.nodes[node_id], not fuzzy)
+                        )
         return list(linked.values())
 
     # ------------------------------------------------------------ retrieval
